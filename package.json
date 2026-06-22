@@ -4,12 +4,22 @@
   "license": "MIT",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsup",
     "test": "vitest",
     "lint": "eslint .",
     "format": "prettier --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iamkanishka/solaris-sdk.git"
+  },
+  "homepage": "https://github.com/iamkanishka/solaris-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/iamkanishka/solaris-sdk/issues"
   },
   "dependencies": {
     "cross-fetch": "^4.0.0"
