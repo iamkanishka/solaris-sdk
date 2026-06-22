@@ -1,19 +1,9 @@
 {
   "name": "solaris-sdk",
   "version": "1.0.0",
+  "description": "Production-grade TypeScript SDK for the Solaris Embedded Finance API. Covers Onboarding, KYC, Digital Banking, SEPA, Cards, Lending, and Webhooks.",
+  "author": "Kanishka Naik",
   "license": "MIT",
-  "description": "Production-grade TypeScript client for the Solaris Platform API",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist"
-  ],
-  "scripts": {
-    "build": "tsup",
-    "test": "vitest",
-    "lint": "eslint .",
-    "format": "prettier --write ."
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/iamkanishka/solaris-sdk.git"
@@ -21,6 +11,44 @@
   "homepage": "https://github.com/iamkanishka/solaris-sdk#readme",
   "bugs": {
     "url": "https://github.com/iamkanishka/solaris-sdk/issues"
+  },
+  "keywords": [
+    "solaris",
+    "embedded-finance",
+    "banking-as-a-service",
+    "baas",
+    "fintech",
+    "sepa",
+    "typescript"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts",
+    "lint:fix": "eslint src --ext .ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\"",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "prepublishOnly": "npm run clean && npm run build && npm run typecheck"
   },
   "dependencies": {
     "cross-fetch": "^4.0.0"
@@ -31,14 +59,13 @@
     "@typescript-eslint/parser": "^7.0.0",
     "@vitest/coverage-v8": "^1.0.0",
     "eslint": "^8.0.0",
-    "eslint-config-prettier": "^9.1.2",
     "msw": "^2.0.0",
-    "prettier": "^3.8.3",
     "tsup": "^8.0.0",
     "typescript": "^5.4.0",
     "vitest": "^1.0.0"
   },
   "engines": {
     "node": ">=18.0.0"
-  }
+  },
+  "sideEffects": false
 }
