@@ -143,7 +143,7 @@ export class HttpClient {
     const headers: Record<string, string> = {
       authorization: `Bearer ${token}`,
       accept: "application/json",
-      "user-agent": "solaris-sdk/0.1.0",
+      "user-agent": "solaris-client/1.0.0",
     };
 
     // Idempotency key for mutating requests

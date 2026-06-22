@@ -18,7 +18,7 @@ export type { SolarisConfig, Environment } from "./utils/http.js";
  * ## Quick start
  *
  * ```ts
- * import { SolarisClient } from "solaris-sdk";
+ * import { SolarisClient } from "solaris-client";
  *
  * const client = new SolarisClient({
  *   clientId: process.env.SOLARIS_CLIENT_ID!,
@@ -54,7 +54,7 @@ export type { SolarisConfig, Environment } from "./utils/http.js";
  * All methods throw `SolarisError` on failure:
  *
  * ```ts
- * import { SolarisClient, SolarisError } from "solaris-sdk";
+ * import { SolarisClient, SolarisError } from "solaris-client";
  *
  * try {
  *   await client.persons.get("cper_unknown");

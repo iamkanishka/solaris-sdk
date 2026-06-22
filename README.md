@@ -1,6 +1,6 @@
-# solaris-sdk
+# solaris-client
 
-[![npm version](https://img.shields.io/npm/v/solaris-sdk.svg)](https://www.npmjs.com/package/solaris-sdk)
+[![npm version](https://img.shields.io/npm/v/solaris-client.svg)](https://www.npmjs.com/package/solaris-client)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.4-blue.svg)](https://www.typescriptlang.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -23,11 +23,11 @@ Covers the full API surface — **Onboarding**, **KYC**, **Digital Banking**, **
 ## Installation
 
 ```bash
-npm install solaris-sdk
+npm install solaris-client
 # or
-yarn add solaris-sdk
+yarn add solaris-client
 # or
-pnpm add solaris-sdk
+pnpm add solaris-client
 ```
 
 **Requirements:** Node.js ≥ 18 (for `fetch`, `crypto.subtle`, and `FormData`).
@@ -35,7 +35,7 @@ pnpm add solaris-sdk
 ## Quick Start
 
 ```ts
-import { SolarisClient } from "solaris-sdk";
+import { SolarisClient } from "solaris-client";
 
 const client = new SolarisClient({
   clientId: process.env.SOLARIS_CLIENT_ID!,
@@ -114,7 +114,7 @@ const client = new SolarisClient({
 All methods throw `SolarisError` on failure. Use `instanceof` to catch API errors:
 
 ```ts
-import { SolarisClient, SolarisError } from "solaris-sdk";
+import { SolarisClient, SolarisError } from "solaris-client";
 
 try {
   const person = await client.persons.get("cper_unknown");
@@ -181,7 +181,7 @@ const all = await client.http.listAll("/v1/persons");
 
 ```ts
 import express from "express";
-import { verifyAndParseWebhook, SolarisError } from "solaris-sdk";
+import { verifyAndParseWebhook, SolarisError } from "solaris-client";
 
 const app = express();
 
@@ -233,7 +233,7 @@ app.post(
 ### Manual verification
 
 ```ts
-import { verifyWebhookSignature, parseWebhookEvent } from "solaris-sdk";
+import { verifyWebhookSignature, parseWebhookEvent } from "solaris-client";
 
 // Step 1: verify signature (throws SolarisError on failure)
 await verifyWebhookSignature(rawBody, signature, secret);
