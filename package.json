@@ -2,6 +2,7 @@
   "name": "solaris-sdk",
   "version": "1.0.0",
   "license": "MIT",
+  "description": "Production-grade TypeScript client for the Solaris Platform API",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
